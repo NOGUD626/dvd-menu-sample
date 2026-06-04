@@ -1,24 +1,53 @@
 # dvd-menu-sample
 
-家庭用 DVD プレイヤーで再生できる **クリック可能メニュー + BGM 付きの DVD-Video ISO** を、ffmpeg / dvdauthor / spumux / mkisofs だけで生成するサンプル。
+家庭用 DVD プレイヤーで再生できる **クリック可能メニュー + BGM 付きの DVD-Video ISO** を、ffmpeg / dvdauthor / spumux / mkisofs だけで生成する macOS 向けサンプル。
 
-![menu screenshot](docs/images/menu_screenshot.png)
+![メニュー画面 Chapter 1 ハイライト](docs/images/menu_chapter1_highlight.png)
+
+*VLC で再生中のメニュー画面。選択中の Chapter 1 の外周が青枠で光っている。*
+
+## 成果物
+
+### メニュー画面
+
+| メニュー (Chapter 1 ハイライト) |
+|---|
+| ![menu](docs/images/menu_chapter1_highlight.png) |
+
+### 各章再生中
+
+| Chapter 1 | Chapter 2 | Chapter 3 |
+|---|---|---|
+| ![chapter1](docs/images/playing_chapter1.png) | ![chapter2](docs/images/playing_chapter2.png) | ![chapter3](docs/images/playing_chapter3.png) |
+| 赤 5秒 | 緑 5秒 | 青 5秒 |
+
+### 動作デモ GIF
+
+<!-- TODO: メニュー → 章選択 → メニュー復帰の操作を録画した GIF を docs/images/demo.gif として配置 -->
+
+> 🎞️ ここに動作デモ GIF を貼る予定 (`docs/images/demo.gif`)
 
 ## できること
 
 - 章動画を放り込むだけで **クリックで章選択できるメニュー** 付き DVD-Video を生成
 - メニュー画面表示中だけ流れる **BGM** を埋め込み
 - 出力は `.iso` ファイルなので、そのまま DVD-R に焼ける / VLC で再生できる
-- ffmpeg と dvdauthor 系コマンドだけで完結。macOS / Linux / WSL2 で同じスクリプトが動く
+- macOS で CLI 完結 (Apple Silicon / Intel どちらも可)
 
-## 動作要件
+## 動作要件 (macOS)
 
-| ツール | macOS (brew) | Debian/Ubuntu |
-|---|---|---|
-| ffmpeg | `brew install ffmpeg` | `apt install ffmpeg` |
-| dvdauthor / spumux | `brew install dvdauthor` | `apt install dvdauthor` |
-| mkisofs | `brew install cdrtools` | `apt install genisoimage` |
-| Python 3 + Pillow | `pip install Pillow` | `apt install python3-pil` |
+```bash
+brew install ffmpeg dvdauthor cdrtools lsdvd
+pip3 install Pillow
+```
+
+| パッケージ | 内訳 |
+|---|---|
+| `ffmpeg` | エンコード本体 |
+| `dvdauthor` | dvdauthor / spumux が同梱 |
+| `cdrtools` | mkisofs |
+| `lsdvd` | DVD-Video 構造検証 (任意) |
+| `Pillow` | メニュー画像生成 |
 
 ## クイックスタート
 
@@ -30,11 +59,11 @@ cd dvd-menu-sample
 # 2. BGM 付きで一発生成 (任意の mp3 を指定)
 BGM=/path/to/your_bgm.mp3 ./scripts/build_dvd.sh
 
-# 3. 出来上がった ISO を確認
-ls -la build/dvd_menu.iso
+# 3. 出来上がった ISO を再生確認
+vlc build/dvd_menu.iso
 ```
 
-`build/dvd_menu.iso` が生成される。これを VLC で開けばメニュー → 章選択 → メニュー復帰、まで動く。
+`build/dvd_menu.iso` が生成される。VLC で開けばメニュー → 章選択 → メニュー復帰、まで動く。
 
 ### BGM なしで作る
 
@@ -48,18 +77,20 @@ ls -la build/dvd_menu.iso
 # VLC で ISO を直接開く
 vlc build/dvd_menu.iso
 
-# mpv で VIDEO_TS フォルダから再生 (Linux のみ)
-mpv dvd://0 --dvd-device=build/output_dvd
-
-# lsdvd で DVD-Video の論理構造を確認
+# DVD-Video の論理構造を確認
 lsdvd build/output_dvd
+
+# VOB の中身 (dvd_nav_packet と dvd_subtitle が入っていれば OK)
+ffprobe -v error -show_streams build/output_dvd/VIDEO_TS/VIDEO_TS.VOB \
+  | grep codec_name
 ```
 
-## DVD-R に焼く (Linux)
+## DVD-R に焼く
 
-```bash
-growisofs -dvd-compat -Z /dev/sr0=build/dvd_menu.iso
-```
+macOS の現行モデルには内蔵 DVD ドライブがない。**外付け USB DVD ライター** を用意するか、書き込みだけ Windows / Linux マシンに任せる:
+
+- **Windows**: Explorer 右クリック → 「ディスクイメージの書き込み」
+- **Linux**: `growisofs -dvd-compat -Z /dev/sr0=build/dvd_menu.iso`
 
 ## リポジトリ構成
 
@@ -93,9 +124,9 @@ dvd-menu-sample/
 
 ## 関連記事
 
-このリポジトリの解説記事を Zenn に書いている:
+このリポジトリの解説記事を Zenn に書いた:
 
-- [📀 Linux/macOS の CLI ツールだけで「クリック可能メニュー + BGM 付き」DVD-Video を作る](https://zenn.dev/nogu_d626)
+- [📀 ffmpeg + dvdauthor で家庭用 DVD プレイヤー対応のクリック可能メニュー付き DVD-Video を作る](https://zenn.dev/nogu_d626)
 
 ## 利用素材のクレジット
 
