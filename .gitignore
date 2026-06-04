@@ -1,0 +1,32 @@
+# ビルド成果物
+build/
+output_dvd*/
+*.iso
+*.mpg
+*.vob
+*.ifo
+*.bup
+*.log
+
+# 音源・動画素材 (BGMer の利用規約に従い、リポジトリ内には含めない)
+assets/bgm/*.mp3
+assets/bgm/*.wav
+assets/bgm/*.ogg
+assets/sample_videos/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.python-version
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# 生成された PNG (再生成可能)
+src/_generated/

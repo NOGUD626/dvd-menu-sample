@@ -1,0 +1,36 @@
+<!--
+  dvdauthor 用の DVD-Video 構造定義。
+  VMGM (Video Manager Menu) にメインメニューを置き、
+  Titleset 1 に 3 章分の動画を入れている。
+
+  <button> の順序は spumux の autoorder で振られた番号 (1, 2, 3...) と対応する。
+  各タイトルの <post> で再生終了後にメニューに戻す。
+-->
+<dvdauthor dest="output_dvd" jumppad="yes">
+  <vmgm>
+    <menus>
+      <pgc entry="title">
+        <vob file="menu_final.mpg" pause="inf"/>
+        <button>jump titleset 1 title 1;</button>
+        <button>jump titleset 1 title 2;</button>
+        <button>jump titleset 1 title 3;</button>
+      </pgc>
+    </menus>
+  </vmgm>
+  <titleset>
+    <titles>
+      <pgc>
+        <vob file="chapter1.mpg"/>
+        <post>call vmgm menu;</post>
+      </pgc>
+      <pgc>
+        <vob file="chapter2.mpg"/>
+        <post>call vmgm menu;</post>
+      </pgc>
+      <pgc>
+        <vob file="chapter3.mpg"/>
+        <post>call vmgm menu;</post>
+      </pgc>
+    </titles>
+  </titleset>
+</dvdauthor>

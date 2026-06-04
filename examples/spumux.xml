@@ -1,0 +1,17 @@
+<!--
+  spumux 用の設定ファイル。
+  highlight.png に塗られた非透明領域から自動でボタン矩形を抽出する。
+
+  autooutline="infer" : PNG の色付き領域を矩形として認識
+  autoorder="rows"    : 上から下、左から右にボタン番号を割り当てる
+-->
+<subpictures>
+  <stream>
+    <spu force="yes" start="00:00:00.00"
+         image="highlight.png"
+         highlight="highlight.png"
+         select="highlight.png"
+         autooutline="infer"
+         autoorder="rows"/>
+  </stream>
+</subpictures>
